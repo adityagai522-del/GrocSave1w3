@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Wellness | GrocSave{% endblock %}
+{% block content %}
+<p class="eyebrow">MODULE 4</p><h1>Gentle movement & wellness</h1>
+<p class="muted">Beginner-friendly ideas. Start gently and choose movements that feel comfortable.</p>
+<div class="food-grid">{% for name, steps, safety in activities %}
+<article class="panel"><div class="icon">🧘</div><h3>{{ name }}</h3><p>{{ steps }}</p><p class="small"><strong>Safety:</strong> {{ safety }}</p></article>
+{% endfor %}</div>
+<div class="notice">These are text instructions, not a substitute for supervised instruction. Anyone with an injury, health condition, pain or movement limitation should ask a qualified professional before trying new exercises.</div>
+{% endblock %}

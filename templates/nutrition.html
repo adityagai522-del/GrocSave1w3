@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Nutrition Guide | GrocSave{% endblock %}
+{% block content %}
+<p class="eyebrow">MODULE 3</p><h1>Everyday food & nutrition guide</h1>
+<p class="muted">General information about common foods. Nutrient amounts vary by variety, portion and preparation.</p>
+<div class="food-grid">{% for name, nutrients, use in foods %}
+<article class="panel"><h3>{{ name }}</h3><p><strong>Key nutrients:</strong> {{ nutrients }}</p><p>{{ use }}</p></article>
+{% endfor %}</div>
+<div class="notice">A balanced diet depends on the person's age, health, allergies, culture and needs. This page is educational, not a personalized diet prescription. For medical nutrition advice, speak with a qualified dietitian or healthcare professional.</div>
+{% endblock %}

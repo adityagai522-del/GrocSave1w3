@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Waste Log | GrocSave{% endblock %}
+{% block content %}
+<p class="eyebrow">IMPACT TRACKER</p><h1>Food waste log</h1>
+<div class="stat wide-stat"><b>{{ total }}</b><span>Total quantity recorded as wasted (units may differ)</span></div>
+<form method="post" class="panel form">
+<h2>Record wasted food</h2><div class="form-grid">
+<label>Food item<input name="item_name" placeholder="e.g. Tomatoes" required></label>
+<label>Quantity<input type="number" name="quantity" min="0.01" step="0.01" required></label>
+<label>Unit<input name="unit" placeholder="kg, pieces, litre..." required></label>
+<label>Date<input type="date" name="waste_date" value="{{ today }}"></label>
+<label class="full">Reason<input name="reason" placeholder="e.g. spoiled, cooked too much, forgotten"></label>
+</div><button class="button">Save waste record</button></form>
+<section class="panel"><h2>Waste history</h2>
+{% if records %}<div class="table-wrap"><table><tr><th>Date</th><th>Food</th><th>Quantity</th><th>Reason</th></tr>{% for row in records %}<tr><td>{{ row.waste_date }}</td><td>{{ row.item_name }}</td><td>{{ row.quantity }} {{ row.unit }}</td><td>{{ row.reason or '—' }}</td></tr>{% endfor %}</table></div>
+{% else %}<p class="muted">No waste entries yet.</p>{% endif %}</section>
+<p class="small muted">The total above adds quantities even if their units differ. For meaningful comparisons, group records by unit or food category.</p>
+{% endblock %}

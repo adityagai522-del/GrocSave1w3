@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Family Profile | GrocSave{% endblock %}
+{% block content %}
+<p class="eyebrow">SETUP</p><h1>Family profile</h1><p class="muted">Enter basic household details. You can edit them later.</p>
+<form method="post" class="form panel">
+<label>Family name<input name="family_name" required value="{{ family.family_name if family else '' }}"></label>
+<div class="form-grid">
+<label>Total members<input type="number" name="members" min="1" required value="{{ family.members if family else 1 }}"></label>
+<label>Children<input type="number" name="children" min="0" required value="{{ family.children if family else 0 }}"></label>
+<label>Meals per day<input type="number" name="meals_per_day" min="1" max="8" required value="{{ family.meals_per_day if family else 3 }}"></label>
+<label>Meals eaten outside per week<input type="number" name="outside_meals_per_week" min="0" max="30" required value="{{ family.outside_meals_per_week if family else 0 }}"></label>
+</div>
+<label>Household food preference<select name="diet"><option>Vegetarian</option><option>Non-vegetarian</option><option>Mixed</option><option>Other</option></select></label>
+<button class="button">Save family profile</button>
+</form>
+{% endblock %}

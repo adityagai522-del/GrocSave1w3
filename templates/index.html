@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | GrocSave{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">FAMILY FOOD MANAGEMENT</p><h1>Buy smart. Eat well. Waste less.</h1>
+  <p>One place to track groceries, plan purchases and understand food waste.</p>
+  <a class="button" href="{{ url_for('family') }}">Set up family profile</a></div>
+  <div class="hero-mark">🥦</div>
+</section>
+{% if family %}
+<section class="section-head"><div><p class="eyebrow">YOUR HOUSEHOLD</p><h2>{{ family.family_name }}</h2></div><a href="{{ url_for('family') }}">Edit profile →</a></section>
+<div class="stats">
+  <div class="stat"><b>{{ family.members }}</b><span>Family members</span></div>
+  <div class="stat"><b>{{ family.children }}</b><span>Children</span></div>
+  <div class="stat"><b>{{ family.meals_per_day }}</b><span>Meals per day</span></div>
+  <div class="stat"><b>{{ family.outside_meals_per_week }}</b><span>Outside meals / week</span></div>
+</div>
+{% else %}
+<div class="notice">Start by adding your family details. This helps organize your household profile.</div>
+{% endif %}
+<h2 class="section-title">Explore your tools</h2>
+<div class="cards">
+  <a class="card" href="{{ url_for('inventory') }}"><div class="icon">🧺</div><h3>Grocery inventory</h3><p>Add items, quantities, purchase dates and expiry dates.</p><span>Open inventory →</span></a>
+  <a class="card" href="{{ url_for('prediction') }}"><div class="icon">🛒</div><h3>Shopping plan</h3><p>Estimate what may need to be purchased next.</p><span>View plan →</span></a>
+  <a class="card" href="{{ url_for('nutrition') }}"><div class="icon">🥗</div><h3>Nutrition guide</h3><p>Explore common foods and their nutrients.</p><span>Explore foods →</span></a>
+  <a class="card" href="{{ url_for('wellness') }}"><div class="icon">🧘</div><h3>Wellness</h3><p>Simple, gentle movement ideas and safety notes.</p><span>Explore activities →</span></a>
+  <a class="card" href="{{ url_for('waste') }}"><div class="icon">♻️</div><h3>Food waste log</h3><p>Record food that was wasted and why.</p><span>Track waste →</span></a>
+</div>
+<section class="panel">
+  <h2>Expiry reminders</h2>
+  {% if soon %}<ul>{% for item in soon %}<li><strong>{{ item.name }}</strong> — expiry date: {{ item.expiry_date }}</li>{% endfor %}</ul>
+  {% else %}<p class="muted">No items recorded as expiring in the next 7 days.</p>{% endif %}
+  <p class="small muted">Reminder dates depend on the expiry dates entered by you. Always check food condition and packaging instructions.</p>
+</section>
+{% endblock %}

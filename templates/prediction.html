@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Shopping Plan | GrocSave{% endblock %}
+{% block content %}
+<p class="eyebrow">MODULE 2</p><h1>Suggested shopping plan</h1>
+<p class="muted">A simple estimate using the monthly-use amount and current stock that you entered.</p>
+{% if not family %}<div class="notice">Add a family profile to complete your household setup. Add grocery records and monthly use for estimates.</div>{% endif %}
+<div class="panel"><h2>Estimated requirement</h2>
+{% if suggestions %}<div class="table-wrap"><table><tr><th>Grocery</th><th>Current stock</th><th>Monthly use estimate</th><th>Possible amount to buy</th></tr>
+{% for item in suggestions %}<tr><td>{{ item.name }}</td><td>{{ item.stock }} {{ item.unit }}</td><td>{{ item.monthly_use }} {{ item.unit }}</td><td><strong>{{ item.need }} {{ item.unit }}</strong></td></tr>{% endfor %}</table></div>
+{% else %}<p class="muted">Add groceries and their estimated monthly use to see a shopping plan.</p>{% endif %}
+</div>
+<div class="notice"><strong>Important:</strong> This is a basic rule-based estimate, not an AI prediction. Actual use changes with household size, meals, guests, travel and food preferences. Review the list before buying.</div>
+{% endblock %}
